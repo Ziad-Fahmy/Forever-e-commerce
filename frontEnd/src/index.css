@@ -2,12 +2,13 @@
 
 @import "tailwindcss";
 
-a.active hr{
-    display: block;
+a.active hr {
+  display: block;
 }
 
 * {
-    font-family: 'Outfit';
+  font-family: 'Outfit';
+  scroll-behavior: smooth;
 }
 
 .prata-regular {
@@ -17,9 +18,9 @@ a.active hr{
 }
 
 
-@media (max-width:640px){
-    a.active{
-      background-color: black;
-      color: white;
-    }
+@media (max-width:640px) {
+  a.active {
+    background-color: black;
+    color: white;
+  }
 }

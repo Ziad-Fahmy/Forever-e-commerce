@@ -128,7 +128,3 @@ Run these from the `frontEnd/` directory:
 3. Commit your changes: `git commit -m "Add my feature"`
 4. Push the branch: `git push origin feature/my-feature`
 5. Open a pull request
-
-## License
-
-This project is intended for learning and personal use. No license has been specified yet.

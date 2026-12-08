@@ -8,7 +8,7 @@ const Title = ({ text1, text2 }) => {
                 > {text2} 
                 </span>
             </p>
-            <p className='w-8 sm:w-12 h-[1px] sm:h-[2px] bg-gray-700'>
+            <p className='w-8 sm:w-12 h-px sm:h-0.5 bg-gray-700'>
             </p>
         </div>
     )

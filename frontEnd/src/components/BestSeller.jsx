@@ -14,8 +14,10 @@ const BestSeller = () => {
     }, [])
 
     return (
-        <div className='my-10'>
-            <div className='text-center text-3xl py-8'>
+        <div className='my-10 '>
+            <div className='text-center text-3xl py-8'
+            data-aos='fade-left'
+            data-aos-once='false'>
                 <Title
                     text1={'BEST'}
                     text2={'SELLERS'} />
@@ -23,9 +25,11 @@ const BestSeller = () => {
                     Discover our top-rated best sellers, loved by customers worldwide!
                 </p>
             </div>
-            <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6'>
+            <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6 '>
                 {bestSeller.map((item, index) => (
                     <ProductItem
+                        data-aos='fade-right'
+                        data-aos-once='false'
                         key={index}
                         id={item._id}
                         name={item.name}

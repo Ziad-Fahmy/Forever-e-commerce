@@ -22,7 +22,7 @@ const LatestCollection = () => {
     }, [latestProducts])
 
     return (
-        <div className='my-10 mx-10' >
+        <div className='my-10' >
             <div className='text-center py-8 text-3xl'
                 data-aos='fade-left'>
                 <Title text1={"LATEST"} text2={"COLLECTION"} />

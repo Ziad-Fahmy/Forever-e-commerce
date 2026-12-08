@@ -54,9 +54,8 @@ const Navbar = () => {
                     </div>
                 </div>
                 <Link to='/cart' className='relative'>
-                    <img src={assets.cart_icon} alt="car-icon" className='w-5 min-2-5' />
-                    <p className='absolute -right-1.25 -bottom-1.25 w-4 text-center l
-                    eading-4 bg-black text-white aspect-square rounded-full text-[8px]'
+                    <img src={assets.cart_icon} alt="car-icon" className='w-5 min-w-5' />
+                    <p className='absolute -right-1.25 -bottom-1.25 w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[8px]'
                     >10</p>
                 </Link>
                 <img onClick={() => setVisible(true)} src={assets.menu_icon} alt="" className='w-5 cursor-pointer sm:hidden' />
@@ -64,7 +63,7 @@ const Navbar = () => {
 
             {/* Sidebar menu for small screen */}
 
-            <div className={`absolute top-0 right-0 bottom-0 overflow-hidden
+            <div className={`fixed top-0 right-0 bottom-0 z-50 overflow-hidden
                  bg-white transition-all ${visible ? 'w-full' : 'w-0'}`}>
                 <div className='flex flex-col text-gray-600 '>
                     <div

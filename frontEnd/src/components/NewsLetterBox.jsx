@@ -8,7 +8,7 @@ const NewsLetterBox = () => {
     }
 
   return (
-    <div className='text-center '>
+    <div className='text-center' data-aos='fade-up'>
         <p className='text-2xl font-medium text-gray-800'>
             Subscribe now & Get <span className='text-gray-700 font-medium '>20% Off</span> 
         </p>

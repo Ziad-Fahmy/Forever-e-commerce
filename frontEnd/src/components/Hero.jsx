@@ -9,7 +9,8 @@ const Hero = () => {
 
             <div className='w-full sm:w-1/2 flex items-center 
             justify-center py-10 sm:py-0'
-            data-aos='fade-right'>
+                data-aos='fade-right'
+            >
                 <div className='text-[#414141]'>
                     <div className='flex items-center gap-2'>
                         <p className='w-8 md:w-11 h-0.5 bg-[#414141]'></p>
@@ -27,8 +28,8 @@ const Hero = () => {
 
             {/* Right Section */}
 
-            <img src={assets.hero_img} alt="Hero-img" className='w-full sm:w-1/2' 
-            data-aos='fade-left'/>
+            <img src={assets.hero_img} alt="Hero-img" className='w-full sm:w-1/2 aspect-[1259/1008] object-cover'
+                data-aos='fade-left' />
         </div>
     )
 }

@@ -13,18 +13,28 @@ import Navbar from './components/Navbar'
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Footer from './components/Footer'
+import SearchBar from './components/SearchBar'
 
 const App = () => {
 
   useEffect(() => {
     AOS.init({
-      duration: 800,
-      once: true,
+      duration: 450,
+      offset: 50,
+      throttleDelay: 50,
+      once: false,
     });
+    // Recalculate trigger positions once images have loaded,
+    // otherwise they are based on the pre-load layout.
+    const refreshOnLoad = () => AOS.refresh();
+    window.addEventListener('load', refreshOnLoad);
+    if (document.readyState === 'complete') refreshOnLoad();
+    return () => window.removeEventListener('load', refreshOnLoad);
   }, []);
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] overflow-x-hidden'>
       <Navbar />
+      <SearchBar />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/collection' element={<Collection />} />

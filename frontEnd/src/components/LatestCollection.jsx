@@ -24,7 +24,7 @@ const LatestCollection = () => {
     return (
         <div className='my-10' >
             <div className='text-center py-8 text-3xl'
-                data-aos='fade-left'>
+                data-aos='fade-up'>
                 <Title text1={"LATEST"} text2={"COLLECTION"} />
                 <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
                     Discover the latest trends and styles in our new collection. From classic
@@ -40,8 +40,8 @@ const LatestCollection = () => {
                     latestProducts.map((item, index) => (
                         <ProductItem
                             key={index}
-                            data-aos='fade-right'
-                            data-aos-once='false'
+                            data-aos='fade-up'
+                            data-aos-delay={index * 50}
                             id={item._id}
                             image={item.image}
                             name={item.name}

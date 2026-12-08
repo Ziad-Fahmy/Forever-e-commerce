@@ -3,7 +3,7 @@ import { assets } from '../assets/assets'
 import { Link } from 'react-router-dom'
 const Footer = () => {
     return (
-        <div data-aos='fade-up' data-aos-once='false'>
+        <div data-aos='fade-up'>
             <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] 
         gap-8 sm:gap-14 my-10 mt-16 sm:mt-40 text-sm '>
                 <div className=''>

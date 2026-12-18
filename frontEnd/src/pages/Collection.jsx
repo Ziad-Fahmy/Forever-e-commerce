@@ -6,14 +6,18 @@ import ProductItem from '../components/ProductItem';
 
 const Collection = () => {
 
-  const { products } = useContext(ShopContext);
+  const PRODUCTS_PER_PAGE = 12;
+
+  const { products, search, showSearch } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(false);
   const [filterProducts, setFilterProducts] = useState([]);
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [sortType, setSortType] = useState('relevent');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const toggleCategory = (e) => {
+    setCurrentPage(1);
     if (category.includes(e.target.value)) {
       setCategory(prev => prev.filter(item => item !== e.target.value));
     } else {
@@ -22,6 +26,7 @@ const Collection = () => {
   };
 
   const toggleSubCategory = (e) => {
+    setCurrentPage(1);
     if (subCategory.includes(e.target.value)) {
       setSubCategory(prev => prev.filter(item => item !== e.target.value));
     } else {
@@ -32,6 +37,12 @@ const Collection = () => {
 
   const applyFilter = () => {
     let productsCopy = products.slice();
+
+    if (showSearch && search) {
+      productsCopy = productsCopy.filter(item =>
+        item.name.toLowerCase().includes(search.toLowerCase()));
+    }
+
     if (category.length > 0) {
       productsCopy = productsCopy.filter(item =>
         category.includes(item.category));
@@ -65,11 +76,24 @@ const Collection = () => {
 
   useEffect(() => {
     applyFilter();
-  }, [category, subCategory]);
+  }, [category, subCategory, search, showSearch]);
 
   useEffect(() => {
     sortProducts();
   }, [sortType]);
+
+
+  const totalPages = Math.max(1, Math.ceil(filterProducts.length / PRODUCTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedProducts = filterProducts.slice(
+    (safePage - 1) * PRODUCTS_PER_PAGE,
+    safePage * PRODUCTS_PER_PAGE
+  );
+
+  const handlePageChange = (nextPage) => {
+    setCurrentPage(nextPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
 
   return (
@@ -77,7 +101,8 @@ const Collection = () => {
 
       {/* Fillter Options (Left Side) */}
 
-      <div className='min-w-60'>
+      <div className='min-w-60'
+      data-aos='fade-right'>
         <p onClick={() => setShowFilter(!showFilter)}
           className='my-2 text-xl flex items-center cursor-pointer gap-2'>
           FILTERS
@@ -135,12 +160,19 @@ const Collection = () => {
 
       {/* Products (Right Side) */}
 
-      <div className='flex-1'>
+      <div className='flex-1'
+      data-aos='fade-right'>
         <div className='flex justify-between text-base sm:text-2xl mb-4'>
           <Title text1={'ALL'} text2={'COLLECTIONS'} />
 
           {/* PRODUCT SORT   */}
-          <select onChange={(e) => setSortType(e.target.value)} className='border-2 border-gray-300 text-sm px-2'>
+          <select
+            onChange={(e) => {
+              setSortType(e.target.value);
+              setCurrentPage(1);
+            }}
+            className='border-2 border-gray-300 text-sm px-2'
+          >
             <option value="relevent">Sort by: Relevent</option>
             <option value="low-high">Sort by: Low To High</option>
             <option value="high-low">Sort by: High To Low</option>
@@ -150,17 +182,42 @@ const Collection = () => {
         {/* MAP PRODUCTS  */}
         <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6'>
           {
-            filterProducts.map((item, index) => (
+            paginatedProducts.map((item) => (
               <ProductItem
-                key={index}
+                key={item._id}
                 name={item.name}
-                id={item.id}
+                id={item._id}
                 price={item.price}
                 image={item.image}
               />
             ))
           }
         </div>
+
+        {/* PAGINATION */}
+        {totalPages > 1 && (
+          <div className='flex items-center justify-center gap-4 mt-10 mb-6'>
+            <button
+              type='button'
+              disabled={safePage === 1}
+              onClick={() => handlePageChange(safePage - 1)}
+              className='px-5 py-2.5 text-sm border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer'
+            >
+              Previous
+            </button>
+            <span className='text-sm text-gray-600'>
+              Page {safePage} of {totalPages}
+            </span>
+            <button
+              type='button'
+              disabled={safePage === totalPages}
+              onClick={() => handlePageChange(safePage + 1)}
+              className='px-5 py-2.5 text-sm bg-black text-white hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer'
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

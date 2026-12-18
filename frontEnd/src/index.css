@@ -6,9 +6,12 @@ a.active hr {
   display: block;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   font-family: 'Outfit';
-  scroll-behavior: smooth;
 }
 
 .prata-regular {

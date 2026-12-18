@@ -16,8 +16,8 @@ const Hero = () => {
                         <p className='w-8 md:w-11 h-0.5 bg-[#414141]'></p>
                         <p className='font-medium text-sm md:text-base '>OUR BESTSELLERS</p>
                     </div>
-                    <h1 className='text-3xl sm:py-3 lg:text-5xl leading-relaxed prata-regular'>
-                        Latest Arrivals
+                    <h1 className='text-2xl sm:py-3 lg:text-5xl leading-relaxed prata-regular'>
+                        LATEST ARRIVALS
                     </h1>
                     <div className='flex items-center gap-2'>
                         <p className='font-semibold text-sm md:text-base'>SHOP NOW</p>
@@ -28,7 +28,7 @@ const Hero = () => {
 
             {/* Right Section */}
 
-            <img src={assets.hero_img} alt="Hero-img" className='w-full sm:w-1/2 aspect-[1259/1008] object-cover'
+            <img src={assets.hero_img} alt="Hero-img" className=' w-full sm:w-1/2 aspect-[1259/1008] object-cover'
                 data-aos='fade-left' />
         </div>
     )

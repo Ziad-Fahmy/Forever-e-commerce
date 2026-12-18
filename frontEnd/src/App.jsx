@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Collection from './pages/Collection'
 import About from './pages/About'
@@ -14,8 +14,10 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import Footer from './components/Footer'
 import SearchBar from './components/SearchBar'
+import Learn from './components/Learn'
 
 const App = () => {
+  const location = useLocation();
 
   useEffect(() => {
     AOS.init({
@@ -31,8 +33,13 @@ const App = () => {
     if (document.readyState === 'complete') refreshOnLoad();
     return () => window.removeEventListener('load', refreshOnLoad);
   }, []);
+
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [location.pathname]);
+
   return (
-    <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] overflow-x-hidden'>
+    <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] overflow-x-clip'>
       <Navbar />
       <SearchBar />
       <Routes>
@@ -45,6 +52,7 @@ const App = () => {
         <Route path='/login' element={<Login />} />
         <Route path='/place-order' element={<PlaceOrder />} />
         <Route path='/orders' element={<Orders />} />
+        <Route path='/learn' element={<Learn />} />
       </Routes>
       <Footer />
     </div>

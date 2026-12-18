@@ -94,14 +94,12 @@ const PlaceOrder = () => {
 
   const inputClass = 'w-full border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none focus:border-gray-900 transition';
   const labelClass = 'block text-xs uppercase tracking-wider text-gray-500 mb-2';
-  const paymentClass = (value) => `flex items-center gap-3 w-full border p-3 px-4 transition cursor-pointer ${
-    method === value
+  const paymentClass = (value) => `flex items-center gap-3 w-full border p-3 px-4 transition cursor-pointer ${method === value
       ? 'border-gray-900 ring-1 ring-gray-900'
       : 'border-gray-300 hover:border-gray-600'
-  }`;
-  const radioClass = (value) => `w-3.5 h-3.5 rounded-full border shrink-0 ${
-    method === value ? 'bg-gray-900 border-gray-900' : 'border-gray-400'
-  }`;
+    }`;
+  const radioClass = (value) => `w-3.5 h-3.5 rounded-full border shrink-0 ${method === value ? 'bg-gray-900 border-gray-900' : 'border-gray-400'
+    }`;
 
   return (
     <div className='border-t border-gray-200 pt-8 sm:pt-10'>

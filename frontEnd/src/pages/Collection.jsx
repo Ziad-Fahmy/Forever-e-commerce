@@ -75,6 +75,7 @@ const Collection = () => {
   }
 
   useEffect(() => {
+    setCurrentPage(1);
     applyFilter();
   }, [category, subCategory, search, showSearch]);
 

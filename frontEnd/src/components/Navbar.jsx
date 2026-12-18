@@ -7,7 +7,7 @@ import { ShopContext } from '../context/ShopContext';
 const Navbar = () => {
 
     const [visible, setVisible] = useState(false);
-    const { setShowSearch, getCartcount } = useContext(ShopContext);
+    const { showSearch, setShowSearch, getCartcount } = useContext(ShopContext);
 
     return (
         <div className='flex items-center justify-between py-5 font-medium'>
@@ -46,7 +46,7 @@ const Navbar = () => {
 
             <div className="flex items-center gap-6">
 
-                <img onClick={() => setShowSearch(true)}
+                <img onClick={() => setShowSearch(!showSearch)}
                     src={assets.search_icon} alt={"search-icon"}
                     className='w-5 cursor-pointer' />
 

@@ -27,3 +27,70 @@ html {
     color: white;
   }
 }
+
+/* react-toastify theme — monochrome to match the store */
+.Toastify__toast-container.forever-toast-container {
+  top: 1.25rem;
+  width: min(420px, calc(100vw - 2rem));
+  padding: 0;
+}
+
+.Toastify__toast.forever-toast {
+  --toastify-color-success: #ffffff;
+  --toastify-color-error: #fca5a5;
+  --toastify-color-info: #ffffff;
+  --toastify-color-warning: #fcd34d;
+  --toastify-color-light: #111111;
+  --toastify-text-color-light: #ffffff;
+  --toastify-color-progress-light: #ffffff;
+  --toastify-color-progress-success: #ffffff;
+  --toastify-color-progress-error: #fca5a5;
+  --toastify-color-progress-info: #ffffff;
+  --toastify-color-progress-warning: #fcd34d;
+
+  font-family: 'Outfit', sans-serif;
+  width: 100%;
+  min-height: unset;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.Toastify__toast.forever-toast .Toastify__toast-icon {
+  width: 20px;
+  margin-inline-end: 12px;
+}
+
+.Toastify__toast.forever-toast .Toastify__toast-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.Toastify__toast.forever-toast .Toastify__close-button {
+  color: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+  align-self: center;
+  transition: color 150ms ease;
+}
+
+.Toastify__toast.forever-toast .Toastify__close-button:hover {
+  color: #ffffff;
+}
+
+.Toastify__toast.forever-toast .Toastify__progress-bar--wrp {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.Toastify__toast.forever-toast .forever-toast-progress {
+  background: #ffffff;
+  height: 3px;
+}

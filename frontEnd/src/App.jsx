@@ -42,7 +42,19 @@ const App = () => {
 
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] overflow-x-clip'>
-      <ToastContainer />
+      <ToastContainer
+        position="top-center"
+        autoClose={2500}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+        toastClassName="forever-toast"
+        className="forever-toast-container"
+        progressClassName="forever-toast-progress"
+      />
       <Navbar />
       <SearchBar />
       <Routes>

@@ -12,7 +12,6 @@ const Product = () => {
   const [selectedImage, setSelectedImage] = useState('');
   const [size, setSize] = useState('');
   const [activeTab, setActiveTab] = useState('description');
-  const [feedback, setFeedback] = useState({ type: '', text: '' });
 
   const productData = useMemo(
     () => products.find((item) => item._id === productId) || null,
@@ -39,17 +38,6 @@ const Product = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [productId]);
-
-  const handleAddToCart = () => {
-    if (!size) {
-      setFeedback({ type: 'error', text: 'Please select a size before adding to cart.' });
-      return;
-    }
-    if (typeof addToCart === 'function') {
-      addToCart(productData._id, size);
-    }
-    setFeedback({ type: 'success', text: `Added "${productData.name}" (Size ${size}) to cart.` });
-  };
 
   if (!productData) {
     return (
@@ -168,7 +156,6 @@ const Product = () => {
                   key={item}
                   onClick={() => {
                     setSize(item);
-                    setFeedback({ type: '', text: '' });
                   }}
                   className={`min-w-12 border py-2 px-4 text-sm transition cursor-pointer ${
                     item === size
@@ -184,21 +171,11 @@ const Product = () => {
 
           <button
             type='button'
-            onClick={handleAddToCart}
+            onClick={()=> addToCart(productData._id, size)}
             className='bg-black text-white px-8 py-3.5 text-sm font-medium tracking-wider uppercase hover:bg-gray-800 active:bg-gray-700 transition cursor-pointer'
           >
             Add to Cart
           </button>
-
-          {feedback.text && (
-            <p
-              className={`mt-3 text-sm ${
-                feedback.type === 'error' ? 'text-red-600' : 'text-emerald-700'
-              }`}
-            >
-              {feedback.text}
-            </p>
-          )}
 
           <hr className='mt-8 sm:w-4/5 border-gray-200' />
 
